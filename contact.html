@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Contact - Personal Portfolio</title>
+    <title>Contact – Lohit K | Cybersecurity MSc | Full-Stack Developer</title>
+    <meta name="description" content="Get in touch with Lohit K, MSc Cybersecurity student and full-stack developer.">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="img/img-mobile.ico" />
     <link
@@ -126,7 +127,7 @@
             <p class="open-sans-font custom-span-contact position-relative">
               <i class="fa fa-envelope-open position-absolute"></i>
               <span class="d-block">mail me</span
-              ><a href="mailto:lohit.k2307@gmail.com">lohit.k2307@gmail.com</a>
+              ><a href="contact.html#form" id="email-link" rel="nofollow">Email me (use the form or click to reveal)</a>
             </p>
             <p class="open-sans-font custom-span-contact position-relative">
               <i class="fa fa-phone-square position-absolute"></i>
@@ -151,22 +152,17 @@
                   ><i class="fa fa-github"></i
                 ></a>
               </li>
-              <li class="dribbble">
-                <a title="Whatsapp" href="https://wa.me/919606723930"
-                  ><i class="fa fa-whatsapp"></i
-                ></a>
-              </li>
             </ul>
           </div>
           <div class="col-12 col-lg-8">
-            <form
+            <form id="form"
               action="https://api.web3forms.com/submit"
               method="POST">
             <input type="hidden" name="access_key" value="66468905-d706-4b62-8fd7-c5dc3e7ddd26">
               <div class="contactform">
                 <div class="row">
                   <div class="col-12 col-md-4">
-                    <input type="text" name="name" placeholder="YOUR NAME" />
+                    <input type="text" name="name" aria-label="Your name" required placeholder="YOUR NAME" />
                   </div>
                   <div class="col-12 col-md-4">
                     <input type="email" name="email" placeholder="YOUR EMAIL" />
@@ -211,5 +207,13 @@
     <script src="js/popper.min.js"></script>
     <script src="js/bootstrap.js"></script>
     <script src="js/custom.js"></script>
+    <script>
+      // Email is assembled at click time so scrapers reading the HTML don't harvest it.
+      document.getElementById("email-link").addEventListener("click", function (e) {
+        e.preventDefault();
+        var u = ["lohit", "k2307"].join("."), d = ["gmail", "com"].join(".");
+        window.location.href = "mail" + "to:" + u + "@" + d;
+      });
+    </script>
   </body>
 </html>

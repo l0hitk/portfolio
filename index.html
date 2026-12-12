@@ -1,25 +1,25 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Personal Portfolio</title>
+    <title>Lohit K – Cybersecurity MSc | Full-Stack Developer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Lohit K - Web Developer & Cybersecurity Enthusiast. BCA graduate specializing in MERN stack development, seeking SOC analyst and blue team roles in Bangalore."
+      content="Lohit K: MSc Cybersecurity student at Lancaster University and full-stack developer (React, Node.js, MongoDB). A developer who understands how things get attacked, aiming for SOC and blue-team roles in the UK."
     />
     <meta
       name="keywords"
-      content="web developer, cybersecurity, SOC analyst, MERN stack, React developer, Bangalore"
+      content="cybersecurity, MSc Cybersecurity, Lancaster University, SOC analyst, blue team, full-stack developer, MERN stack, UK"
     />
     <meta name="author" content="Lohit K" />
     <meta
       property="og:title"
-      content="Lohit K - Web Developer & Cybersecurity Enthusiast"
+      content="Lohit K – Cybersecurity MSc | Full-Stack Developer"
     />
     <meta
       property="og:description"
-      content="Portfolio showcasing web development projects and cybersecurity transition journey"
+      content="MSc Cybersecurity student at Lancaster, full-stack developer, aiming for SOC / blue-team roles in the UK."
     />
     <meta property="og:url" content="https://l0hitk.github.io/portfolio" />
     <meta property="og:type" content="website" />
@@ -30,7 +30,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Lohit K",
-        "jobTitle": "Web Developer",
+        "jobTitle": "MSc Cybersecurity student and Full-Stack Developer",
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Lancaster University"},
         "url": "https://l0hitk.github.io/portfolio",
         "sameAs": ["https://linkedin.com/in/lohit-k"]
       }
@@ -153,18 +154,25 @@
             >
               hi there !
             </h6>
-            <h1 class="text-uppercase poppins-font">
-              I'm <span id="data"></span>
+            <h1 class="text-uppercase poppins-font" aria-label="I'm Lohit K">
+              I'm <span id="data" aria-hidden="true">Lohit K</span>
             </h1>
+            <h2 class="open-sans-font headline-sub">MSc Cybersecurity student at Lancaster | Full-stack developer | Aiming for SOC / blue-team roles in the UK</h2>
             <p class="open-sans-font" id="type">
-              Web Developer at Lumos building full-stack applications with
-              React, Node.js, and MongoDB. Currently transitioning to cybersecurity through
-              Google Cybersecurity certification and hands-on security labs. Targeting SOC
-              analyst roles in Bangalore with plans to pursue graduate education
-              in defensive security.
+              I'm a developer who understands how things get attacked. I build
+              full-stack apps with React, Node.js and MongoDB, and I'm studying
+              for an MSc in Cybersecurity at Lancaster University, with a focus
+              on defensive security and detection.
             </p>
+            <p class="open-sans-font currently"><strong>Currently:</strong> studying MSc Cybersecurity at Lancaster &middot; building security-minded web apps &middot; working through hands-on labs</p>
 
-            <a href="about.html" class="btn btn-about">more about me</a>
+            <a href="img/Lohit-CV-Resume.pdf" class="btn btn-about" download>Download CV</a>
+            <a href="portfolio.html" class="btn btn-about">view projects</a>
+            <ul class="social list-unstyled pt-4 mb-0 home-social">
+              <li class="facebook"><a title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/lohit-k/" rel="noopener"><i class="fa fa-linkedin"></i></a></li>
+              <li class="youtube"><a title="GitHub" aria-label="GitHub" href="https://github.com/l0hitk" rel="noopener"><i class="fa fa-github"></i></a></li>
+              <li class="dribbble"><a title="Telegram" aria-label="Telegram" href="https://t.me/lohit_k" rel="noopener"><i class="fa fa-telegram"></i></a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -184,58 +192,43 @@
       var textElement = document.getElementById("data");
       var texts = [
         "Lohit K",
-        "a Web Developer",
-        "a Programmer",
-        "a Cybersecurity Aspirant",
+        "a Cybersecurity MSc Student",
+        "a Full-Stack Developer",
         "a Blue Team Enthusiast",
-        "an Innovative Problem Solver",
-        "an Enthusiastic Learner",
+        "a Problem Solver",
       ];
-      var index = 0;
-      function type() {
-        textElement.textContent = "";
-        var currentText = texts[index];
-        var i = 0;
-        function typeCharacter() {
-          if (i < currentText.length) {
-            textElement.textContent += currentText.charAt(i);
-            i++;
-            setTimeout(typeCharacter, 100); // Adjust the typing speed here (in milliseconds)
-          } else {
-            setTimeout(erase, 2000); // Adjust the time to wait before erasing (in milliseconds)
-          }
-        }
-        function erase() {
-          if (i >= 0) {
-            var tempText = currentText.substring(0, i);
-            textElement.textContent = tempText;
-            i--;
-            setTimeout(erase, 50); // Adjust the erasing speed here (in milliseconds)
-          } else {
-            index++;
-            if (index >= texts.length) {
-              index = 0;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        var index = 0;
+        (function type() {
+          var current = texts[index], i = 0;
+          function typeChar() {
+            if (i < current.length) {
+              textElement.textContent = current.slice(0, ++i);
+              setTimeout(typeChar, 90);
+            } else if (index === 0) {
+              setTimeout(next, 2500);
+            } else {
+              setTimeout(erase, 2200);
             }
-            setTimeout(type, 500); // Adjust the time to wait before typing next text (in milliseconds)
           }
-        }
-        typeCharacter();
+          function erase() {
+            if (i > 0) {
+              textElement.textContent = current.slice(0, --i);
+              setTimeout(erase, 40);
+            } else {
+              next();
+            }
+          }
+          function next() {
+            index = (index + 1) % texts.length;
+            if (index === 0) { index = 1; }
+            setTimeout(type, 400);
+          }
+          textElement.textContent = "";
+          typeChar();
+        })();
       }
-      type();
-    </script>
-
-    <script>
-      var i = 0;
-      var txt = "";
-      var speed = 50;
-      function typeWriter() {
-        if (i < txt.length) {
-          document.getElementById("type").innerHTML += txt.charAt(i);
-          i++;
-          setTimeout(typeWriter, speed);
-        }
-      }
-      typeWriter();
     </script>
   </body>
 </html>

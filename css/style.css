@@ -1786,3 +1786,16 @@ body.light hr.separator {
     margin-top: 35px !important;
   }
 }
+
+/* --- additions: headline, currently line, home social, focus --- */
+.headline-sub{font-size:1.05rem;font-weight:600;line-height:1.5;margin:0 0 1rem;opacity:.9}
+.currently{font-size:.9rem;opacity:.8;margin-bottom:1.5rem}
+.home-social{display:flex;gap:.5rem}
+.home-details .btn-about{margin-right:.5rem;margin-bottom:.5rem}
+a:focus-visible,.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.project-card{text-align:left;margin:0 0 2.5rem;padding:1.5rem;border:1px solid rgba(128,128,128,.3);border-radius:6px}
+.project-card h4{margin-bottom:.5rem}
+.project-card dt{margin-top:.75rem}
+.project-card dd{margin:0}
+.project-links a{margin-right:1rem;text-decoration:underline}
+.todo-note{font-size:.85rem;opacity:.7;font-style:italic}
